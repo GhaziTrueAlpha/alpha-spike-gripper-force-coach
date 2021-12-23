@@ -1,0 +1,5 @@
+{
+  "soft": {"target_n": 8.0, "band_n": 1.2, "hold_ms": 1600, "creep_n": 1.0, "max_duty": 35},
+  "medium": {"target_n": 18.0, "band_n": 2.2, "hold_ms": 2000, "creep_n": 1.8, "max_duty": 55},
+  "firm": {"target_n": 30.0, "band_n": 3.0, "hold_ms": 1800, "creep_n": 2.5, "max_duty": 75}
+}
