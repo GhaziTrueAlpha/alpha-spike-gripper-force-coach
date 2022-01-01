@@ -6,3 +6,6 @@
 ## v0.3.0 — 2020-02-10
 - expand Add force profile table for soft medium and firm grips implementation notes in DEVLOG
 
+## v0.5.0 — 2022-01-01
+- tighten Implement gripper calibration sweep fitting and validation implementation notes in DEVLOG
+
