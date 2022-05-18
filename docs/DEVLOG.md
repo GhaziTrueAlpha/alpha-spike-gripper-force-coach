@@ -9,3 +9,6 @@
 ## v0.5.0 — 2022-01-01
 - tighten Implement gripper calibration sweep fitting and validation implementation notes in DEVLOG
 
+## v0.7.0 — 2022-05-18
+- prepare Add hold monitor with creep slip and overforce fault scoring implementation notes in DEVLOG
+
