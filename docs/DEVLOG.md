@@ -12,3 +12,6 @@
 ## v0.7.0 — 2022-05-18
 - prepare Add hold monitor with creep slip and overforce fault scoring implementation notes in DEVLOG
 
+## v0.9.0 — 2022-06-08
+- refine Add spring gripper simulator and sweep trace generator implementation notes in DEVLOG
+
