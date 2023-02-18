@@ -18,3 +18,6 @@
 ## v0.10.0 — 2022-06-25
 - tighten Add spring gripper simulator and sweep trace generator implementation notes in DEVLOG
 
+## v0.14.0 — 2023-02-18
+- record Add calibration unit tests for interpolation and errors implementation notes in DEVLOG
+
