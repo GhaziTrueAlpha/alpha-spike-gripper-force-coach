@@ -21,3 +21,6 @@
 ## v0.14.0 — 2023-02-18
 - record Add calibration unit tests for interpolation and errors implementation notes in DEVLOG
 
+## v0.16.0 — 2024-07-16
+- refine Add hold fault tests for creep slip and overforce implementation notes in DEVLOG
+
