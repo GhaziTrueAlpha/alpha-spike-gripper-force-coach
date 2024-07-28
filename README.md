@@ -4,15 +4,15 @@
 
 **Stack:** Robotics - SPIKE Prime
 
-**Status:** v0.16.0 development checkpoint (2024-07-16)
+**Status:** v0.17.0 development checkpoint (2024-07-28)
 
 ## Recent checkpoints
-- v0.11.0 (2022-09-24): Add spring gripper simulator and sweep trace generator
 - v0.12.0 (2022-12-01): Add offline demo runner for simulated grip sessions
 - v0.13.0 (2023-02-07): Wire Pybricks hub picker sweep and live hold coaching
 - v0.14.0 (2023-02-18): record Add calibration unit tests for interpolation and errors implementation notes in DEVLOG
 - v0.15.0 (2024-07-11): Add calibration unit tests for interpolation and errors
 - v0.16.0 (2024-07-16): refine Add hold fault tests for creep slip and overforce implementation notes in DEVLOG
+- v0.17.0 (2024-07-28): summarize main.py design notes ahead of v0.18.0
 
 ## Next milestone
 - v0.18.0: Add hold fault tests for creep slip and overforce

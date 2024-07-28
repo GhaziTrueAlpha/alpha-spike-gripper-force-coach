@@ -24,3 +24,6 @@
 ## v0.16.0 — 2024-07-16
 - refine Add hold fault tests for creep slip and overforce implementation notes in DEVLOG
 
+## v0.17.0 — 2024-07-28
+- summarize main.py design notes ahead of v0.18.0
+
