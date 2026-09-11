@@ -27,3 +27,6 @@
 ## v0.17.0 — 2024-07-28
 - summarize main.py design notes ahead of v0.18.0
 
+## v0.19.0 — 2026-09-11
+- polish Harden calibration filtering and hold monitor thresholds implementation notes in DEVLOG
+
