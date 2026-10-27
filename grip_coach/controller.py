@@ -1,5 +1,6 @@
-"""Grip calibration logic for SPIKE Prime."""
+"""Pure grip calibration and hold-quality logic for SPIKE Prime."""
 from dataclasses import dataclass
+import math
 
 PROFILES = {
     "soft": {"target_n": 8.0, "band_n": 1.2, "hold_ms": 1600, "creep_n": 1.0, "max_duty": 35},
@@ -18,9 +19,29 @@ class Calibration:
     target_force: float
     overshoot: float
 
+def _clean(samples):
+    pts = []
+    for angle, force in samples:
+        try:
+            a, f = int(angle), float(force)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(f) and f >= 0.0:
+            pts.append((a, f))
+    if len(pts) < 3:
+        return pts
+    filtered = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        window = sorted((pts[i - 1][1], pts[i][1], pts[i + 1][1]))
+        filtered.append((pts[i][0], window[1]))
+    filtered.append(pts[-1])
+    return filtered
+
 def calibrate(profile_name, samples, min_samples=6):
+    if profile_name not in PROFILES:
+        raise CalibrationError("unknown profile: " + str(profile_name))
     p = PROFILES[profile_name]
-    pts = [(int(a), float(f)) for a, f in samples if float(f) >= 0.0]
+    pts = _clean(samples)
     if len(pts) < min_samples:
         raise CalibrationError("need at least " + str(min_samples) + " valid samples")
     target = p["target_n"]
@@ -40,9 +61,14 @@ def calibrate(profile_name, samples, min_samples=6):
 
 class HoldMonitor:
     def __init__(self, profile_name, duration_ms=None):
+        if profile_name not in PROFILES:
+            raise ValueError("unknown profile: " + str(profile_name))
         self.name = profile_name
         self.p = PROFILES[profile_name]
-        self.duration_ms = duration_ms or (self.p["hold_ms"] + 2800)
+        default_duration = self.p["hold_ms"] + 2800
+        self.duration_ms = default_duration if duration_ms is None else int(duration_ms)
+        if self.duration_ms <= self.p["hold_ms"]:
+            raise ValueError("duration_ms must exceed hold_ms")
         self.samples = 0
         self.peak = 0.0
         self.low = 1e9
@@ -51,6 +77,8 @@ class HoldMonitor:
         self.fault = None
 
     def update(self, force, now_ms):
+        if not math.isfinite(force) or now_ms < 0:
+            raise ValueError("force must be finite and now_ms non-negative")
         p = self.p
         lo, hi = p["target_n"] - p["band_n"], p["target_n"] + p["band_n"]
         self.samples += 1
