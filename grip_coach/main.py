@@ -5,9 +5,9 @@ from pybricks.parameters import Port, Button, Color
 from pybricks.tools import wait
 
 try:
-    from grip_coach.controller import PROFILES, HoldMonitor, calibrate
+    from grip_coach.controller import PROFILES, CalibrationError, HoldMonitor, calibrate
 except ImportError:
-    from controller import PROFILES, HoldMonitor, calibrate
+    from controller import PROFILES, CalibrationError, HoldMonitor, calibrate
 
 PROFILE_ORDER = ("soft", "medium", "firm")
 hub = PrimeHub()
@@ -57,20 +57,36 @@ def approach(calibration, name):
     profile = PROFILES[name]
     gripper.reset_angle(0)
     limit = calibration.close_angle - 2
-    for _ in range(200):
+    for _ in range(220):
         if gripper.angle() >= limit or force_sensor.force() >= profile["target_n"]:
             break
         gripper.run(calibration.safe_duty)
         wait(25)
     gripper.brake()
+    return gripper.angle() >= limit or force_sensor.force() >= profile["target_n"] - profile["band_n"]
 
 def run_session(name):
+    profile = PROFILES[name]
     hub.light.on(Color.YELLOW)
     hub.display.text("CAL")
-    calibration = calibrate(name, collect_sweep(name))
+    try:
+        calibration = calibrate(name, collect_sweep(name))
+    except CalibrationError as exc:
+        hub.display.text("ERR")
+        hub.light.on(Color.RED)
+        hub.speaker.beep(220, 300)
+        print("calibration failed:", exc)
+        wait(1800)
+        return
     print("calibrated", calibration)
     open_gripper(name)
-    approach(calibration, name)
+    if not approach(calibration, name):
+        hub.display.text("JAM")
+        hub.light.on(Color.RED)
+        hub.speaker.beep(180, 350)
+        print("approach failed", calibration)
+        wait(1800)
+        return
     hub.light.on(Color.GREEN)
     hub.speaker.beep(880, 90)
     monitor = HoldMonitor(name)
@@ -85,6 +101,7 @@ def run_session(name):
     report = monitor.report(outcome)
     hub.display.text(str(report["score"]))
     hub.light.on(Color.GREEN if outcome == "pass" else Color.RED)
+    hub.speaker.beep(1200 if outcome == "pass" else 300, 250)
     print(report)
     open_gripper(name)
     wait(1800)
