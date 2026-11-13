@@ -30,3 +30,6 @@
 ## v0.19.0 — 2026-09-11
 - polish Harden calibration filtering and hold monitor thresholds implementation notes in DEVLOG
 
+## v0.22.0 — 2026-11-13
+- prepare Add simulated session integration tests and profile config parity implementation notes in DEVLOG
+

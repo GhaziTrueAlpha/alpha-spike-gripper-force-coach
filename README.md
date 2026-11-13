@@ -4,15 +4,15 @@
 
 **Stack:** Robotics - SPIKE Prime
 
-**Status:** v0.19.0 development checkpoint (2026-09-11)
+**Status:** v0.22.0 development checkpoint (2026-11-13)
 
 ## Recent checkpoints
-- v0.14.0 (2023-02-18): record Add calibration unit tests for interpolation and errors implementation notes in DEVLOG
-- v0.15.0 (2024-07-11): Add calibration unit tests for interpolation and errors
-- v0.16.0 (2024-07-16): refine Add hold fault tests for creep slip and overforce implementation notes in DEVLOG
 - v0.17.0 (2024-07-28): summarize main.py design notes ahead of v0.18.0
 - v0.18.0 (2026-09-05): Add hold fault tests for creep slip and overforce
 - v0.19.0 (2026-09-11): polish Harden calibration filtering and hold monitor thresholds implementation notes in DEVLOG
+- v0.20.0 (2026-10-27): Harden calibration filtering and hold monitor thresholds
+- v0.21.0 (2026-11-01): Harden hub session against jams calibration faults and display resets
+- v0.22.0 (2026-11-13): prepare Add simulated session integration tests and profile config parity implementation notes in DEVLOG
 
 ## Next milestone
-- v0.20.0: Harden calibration filtering and hold monitor thresholds
+- v1.0.0: Add simulated session integration tests and profile config parity
