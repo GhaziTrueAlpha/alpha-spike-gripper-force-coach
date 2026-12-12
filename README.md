@@ -1,18 +1,40 @@
 # SPIKE Prime Gripper Force Coach
 
-> Robotics labs burn time guessing gripper duty cycles and crush fragile parts while students have no feedback on grip quality. This Pybricks coach sweeps the gripper to find the safe close angle for soft, medium, or firm targets, then monitors the hold live and scores creep, slip, and over-force faults on the hub.
+Robotics labs burn time guessing gripper duty cycles and crush fragile parts while students have no feedback on grip quality. This Pybricks coach sweeps the gripper to find the safe close angle for soft, medium, or firm targets, then monitors the hold live and scores creep, slip, and over-force faults on the hub.
 
-**Stack:** Robotics - SPIKE Prime
+**Stack:** Robotics - SPIKE Prime  
+**Edition:** Public  
+**Maintainer:** Alpha Insiders
 
-**Status:** v0.22.0 development checkpoint (2026-11-13)
+## Features
+- Profile picker for soft, medium, and firm grip targets using hub buttons and LED cues
+- Median-filtered calibration sweep fits a close angle from force versus motor-angle samples
+- Hold monitor scores stability and flags slip, creep, over-force, timeout, or jammed approaches
+- Offline spring-gripper simulator and unit tests run the controller without a hub
 
-## Recent checkpoints
-- v0.17.0 (2024-07-28): summarize main.py design notes ahead of v0.18.0
-- v0.18.0 (2026-09-05): Add hold fault tests for creep slip and overforce
-- v0.19.0 (2026-09-11): polish Harden calibration filtering and hold monitor thresholds implementation notes in DEVLOG
-- v0.20.0 (2026-10-27): Harden calibration filtering and hold monitor thresholds
-- v0.21.0 (2026-11-01): Harden hub session against jams calibration faults and display resets
-- v0.22.0 (2026-11-13): prepare Add simulated session integration tests and profile config parity implementation notes in DEVLOG
+## Quick start
+```bash
+Copy grip_coach into a Pybricks PrimeHub project (or run pybricksdev run primehub grip_coach/main.py). Pick a profile with Left/Right, press Center to calibrate, then present the part and hold. Run python sim/run_demo.py and python -m unittest discover -s tests for offline checks.
+```
 
-## Next milestone
-- v1.0.0: Add simulated session integration tests and profile config parity
+## Project layout
+- `CHANGELOG.md`
+- `LICENSE`
+- `README.md`
+- `VERSION`
+- `config/targets.json`
+- `docs/DEVLOG.md`
+- `grip_coach/__init__.py`
+- `grip_coach/controller.py`
+- `grip_coach/main.py`
+- `sim/__init__.py`
+- `sim/hub_sim.py`
+- `sim/run_demo.py`
+- `tests/test_controller.py`
+- `tests/test_integration.py`
+
+## Versioning
+This repository follows a versioned commit timeline: each commit in the history records a concrete milestone, starting from 0.1.0 up to v1.0.0. See `CHANGELOG.md` for the full release timeline.
+
+## License
+MIT © 2026 Alpha Insiders

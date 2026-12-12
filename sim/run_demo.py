@@ -21,8 +21,9 @@ def run_session(profile_name, mode="steady", gripper=None):
     return calibration, monitor.report(outcome)
 
 if __name__ == "__main__":
-    gripper = SpringGripper()
     for name in PROFILES:
+        parts = []
         for mode in ("steady", "slip", "creep", "overforce"):
             calibration, report = run_session(name, mode, SpringGripper())
-            print(name, mode, "angle", calibration.close_angle, report)
+            parts.append(mode + "=" + report["outcome"] + ":" + str(report["score"]))
+        print(name, "angle", calibrate(name, sweep(name, SpringGripper())).close_angle, " ".join(parts))
